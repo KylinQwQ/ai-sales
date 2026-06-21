@@ -8,16 +8,16 @@ spring:
     web-application-type: servlet   # 同时引了 webflux 时强制使用 servlet 模式，避免 actuator 端点映射异常
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:}
-      database: ${REDIS_DATABASE:0}
+      host: 117.72.56.40
+      port: 6379
+      password: jichi1234   # 如果 Redis 设了密码就打开这行
+      database: 0
 
   # 数据库
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/jc-ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
+    url: jdbc:mysql://117.72.56.40:3306/jc-ai?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: Wing1Q2W
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 10
@@ -42,19 +42,19 @@ spring:
         format_sql: true
     defer-datasource-initialization: true  # 等 JPA 初始化后再执行 SQL 脚本
 
-# LangChain4j OpenAI 兼容接口 → DashScope
+# LangChain4j OpenAI 兼容接口
 langchain4j:
   open-ai:
     chat-model:
-      base-url: https://api.deepseek.com
-      api-key: ${DEEPSEEK_API_KEY:}
-      model-name: deepseek-v4-flash
+      base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+      api-key: ${LLM_API_KEY:}
+      model-name: ${LLM_CHAT_MODEL:deepseek-v4-flash}
       temperature: 0.1          # 数据分析场景用低温度，减少随机性
       max-tokens: 2048
     streaming-chat-model:
-      base-url: https://api.deepseek.com
-      api-key: ${DEEPSEEK_API_KEY:}
-      model-name: deepseek-v4-pro
+      base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+      api-key: ${LLM_API_KEY:}
+      model-name: ${LLM_STREAM_MODEL:deepseek-v4-pro}
       temperature: 0.1
       max-tokens: 2048
 
